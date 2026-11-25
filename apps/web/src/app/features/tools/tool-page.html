@@ -1,0 +1,130 @@
+@if (tool(); as selected) {
+  @if (editorial(); as text) {
+    <main class="page tool-page">
+      <a class="no-print" routerLink="/herramientas">Volver a herramientas</a>
+      <h1>{{ selected.name }}</h1>
+      <p class="no-print">{{ text.introduction }}</p>
+      <p class="notice">Consulta con un profesional antes de tomar decisiones sobre salud o entrenamiento.</p>
+
+      <form class="calculator no-print" (ngSubmit)="calculate()" novalidate>
+        @for (field of fields(); track field.key) {
+          <div class="field" [class.check]="field.kind === 'checkbox'">
+            @if (field.kind === 'number') {
+              <label [for]="field.key">{{ field.label }}</label>
+              <input #input [id]="field.key" [name]="field.key" type="number" [inputMode]="field.inputmode"
+                     [min]="field.min" [max]="field.max" [step]="field.step" [value]="values()[field.key] ?? ''"
+                     [attr.aria-invalid]="errorFor(field.key) ? 'true' : null"
+                     [attr.aria-describedby]="errorFor(field.key) ? field.key + '-error' : null"
+                     (input)="setValue(field.key, input.value)" required>
+            } @else if (field.kind === 'select') {
+              <label [for]="field.key">{{ field.label }}</label>
+              <select #select [id]="field.key" [name]="field.key" [value]="values()[field.key] ?? ''"
+                      [attr.aria-invalid]="errorFor(field.key) ? 'true' : null"
+                      [attr.aria-describedby]="errorFor(field.key) ? field.key + '-error' : null"
+                      (change)="setValue(field.key, select.value)" required>
+                <option value="">Selecciona una opción</option>
+                @for (option of field.options; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            } @else {
+              <input #checkbox [id]="field.key" [name]="field.key" type="checkbox"
+                     [checked]="values()[field.key] === 'true'"
+                     (change)="setValue(field.key, checkbox.checked ? 'true' : 'false')">
+              <label [for]="field.key">{{ field.label }}</label>
+            }
+            @if (errorFor(field.key); as error) {
+              <p class="error" [id]="field.key + '-error'">{{ error }}</p>
+            }
+          </div>
+        }
+        <button type="submit">Calcular</button>
+        @if (errorFor('macros'); as error) { <p class="error" role="alert">{{ error }}</p> }
+      </form>
+
+      <div aria-live="polite" aria-atomic="true">
+        @if (result(); as output) {
+          <section class="result" aria-labelledby="result-title">
+            <h2 id="result-title">Resultado orientativo</h2>
+            @switch (output.kind) {
+              @case ('imc') {
+                <p>IMC: <strong>{{ decimal(output.value.bmi) }}</strong> — {{ output.value.category }}</p>
+                <p>{{ output.value.notice }}</p>
+              }
+              @case ('calorias-macros') {
+                <p>Metabolismo basal estimado: {{ output.value.basal }} kcal/día.</p>
+                <p>Objetivo estimado: <strong>{{ output.value.calories }} kcal/día</strong>.</p>
+                <ul>
+                  <li>Proteína: {{ output.value.protein }} g/día</li>
+                  <li>Grasa: {{ output.value.fat }} g/día</li>
+                  <li>Hidratos: {{ output.value.carbohydrates }} g/día</li>
+                </ul>
+                @for (notice of output.value.notices; track notice) { <p>{{ notice }}</p> }
+              }
+              @case ('1rm') {
+                <p>Epley: {{ decimal(output.value.epley) }} kg · Brzycki: {{ decimal(output.value.brzycki) }} kg</p>
+                <p>Media estimada: <strong>{{ decimal(output.value.average) }} kg</strong></p>
+                @if (output.value.notice) { <p>{{ output.value.notice }}</p> }
+                <table>
+                  <caption>Porcentajes de la media estimada</caption>
+                  <thead><tr><th scope="col">Porcentaje</th><th scope="col">Peso</th></tr></thead>
+                  <tbody>
+                    @for (row of output.value.percentages; track row.percent) {
+                      <tr><td>{{ row.percent }} %</td><td>{{ decimal(row.weight) }} kg</td></tr>
+                    }
+                  </tbody>
+                </table>
+              }
+              @case ('agua') {
+                <p>Rango orientativo: <strong>{{ decimal(output.value.minimum) }}–{{ decimal(output.value.maximum) }} litros al día</strong>.</p>
+                <p>{{ output.value.notice }}</p>
+              }
+            }
+          </section>
+          <button type="button" class="no-print print-button" (click)="print()">Imprimir resultado</button>
+        }
+      </div>
+
+      <article class="editorial no-print">
+        @for (section of text.sections; track section.title) {
+          <section>
+            <h2>{{ section.title }}</h2>
+            @for (paragraph of section.paragraphs; track $index) { <p>{{ paragraph }}</p> }
+          </section>
+        }
+        @for (routeKey of [selected.slug]; track routeKey) {
+          <app-ad-slot placement="tool" format="rectangle" />
+        }
+        <section>
+          <h2>Preguntas frecuentes</h2>
+          @for (item of text.questions; track item.question) {
+            <h3>{{ item.question }}</h3>
+            <p>{{ item.answer }}</p>
+          }
+        </section>
+      </article>
+      @if (selected.slug === '1rm') {
+        <section class="no-print">
+          <h2>Grupos para explorar</h2>
+          <ul>
+            <li><a routerLink="/musculo/pecho">Pecho</a></li>
+            <li><a routerLink="/musculo/dorsales">Dorsales</a></li>
+            <li><a routerLink="/musculo/cuadriceps">Cuádriceps</a></li>
+          </ul>
+        </section>
+      }
+      <section class="no-print">
+        <h2>Otras herramientas</h2>
+        <ul>
+          @for (other of tools; track other.slug) {
+            @if (other.slug !== selected.slug) {
+              <li><a [routerLink]="['/herramientas', other.slug]">{{ other.name }}</a></li>
+            }
+          }
+        </ul>
+      </section>
+    </main>
+  }
+} @else {
+  <app-not-found />
+}

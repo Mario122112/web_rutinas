@@ -1,0 +1,79 @@
+<main class="page">
+  @switch (slug) {
+    @case ('sobre-nosotros') {
+      <!-- Plantilla. Revisar por un profesional antes de publicar. -->
+      <h1>Sobre nosotros</h1>
+      <p>Esta web organiza ejercicios por grupo muscular y modalidad, ofrece herramientas orientativas y reúne guías para facilitar una primera exploración del entrenamiento.</p>
+      <section><h2>Cómo elaboramos los contenidos</h2>
+        <p>Los contenidos se estructuran para explicar movimientos, opciones y limitaciones de forma comprensible. Las rutinas y calculadoras son referencias generales, no planes adaptados a una persona ni diagnósticos.</p>
+        <p>Los materiales están organizados para facilitar su revisión y actualización. No atribuimos su elaboración o revisión a profesionales concretos sin indicarlo expresamente.</p>
+      </section>
+      <p class="notice">Consulta con un profesional sanitario o del ejercicio antes de comenzar si tienes dudas, dolor o una lesión previa.</p>
+      <p><a routerLink="/guias">Explorar las guías de entrenamiento</a></p>
+    }
+    @case ('contacto') {
+      <!-- Plantilla. Revisar por un profesional antes de publicar. -->
+      <h1>Contacto</h1>
+      <p>Para consultas sobre la web y sus contenidos, escribe a <a [href]="'mailto:' + legal.email">{{ legal.email }}</a>.</p>
+      <p>No ofrecemos consejo médico personalizado ni valoraciones individuales por correo. Para cuestiones de salud o lesiones, consulta con un profesional adecuado.</p>
+    }
+    @case ('aviso-legal') {
+      <!-- Plantilla. Revisar por un profesional antes de publicar. -->
+      <h1>Aviso legal</h1>
+      <section><h2>Datos del titular</h2>
+        <p>Titular: {{ legal.holder }}. NIF/CIF: {{ legal.taxId }}.</p>
+        <p>Domicilio: {{ legal.address }}. Correo: <a [href]="'mailto:' + legal.email">{{ legal.email }}</a>.</p>
+      </section>
+      <section><h2>Condiciones de uso</h2>
+        <p>La información se ofrece con carácter general. El usuario debe utilizar la web de forma lícita y respetar los derechos de otras personas. Los contenidos no sustituyen una valoración individual ni una indicación profesional.</p>
+      </section>
+      <section><h2>Propiedad intelectual</h2>
+        <p>Los contenidos propios y los elementos de la web están sujetos a los derechos de sus respectivos titulares. No se concede autorización general para reproducirlos o distribuirlos fuera de los usos permitidos por la normativa o por sus licencias.</p>
+      </section>
+      <section><h2>Responsabilidad y ley aplicable</h2>
+        <p>Se procura mantener la información clara y actualizada, sin garantizar la disponibilidad continua o la ausencia de errores. Los enlaces a terceros llevan a sitios ajenos. El uso del sitio se rige por la legislación aplicable, sin excluir los derechos imperativos que correspondan a los usuarios.</p>
+      </section>
+    }
+    @case ('politica-privacidad') {
+      <!-- Plantilla. Revisar por un profesional antes de publicar. -->
+      <h1>Política de privacidad</h1>
+      <section><h2>Responsable y datos tratados</h2>
+        <p>Responsable: {{ legal.holder }}, NIF/CIF {{ legal.taxId }}, domicilio {{ legal.address }}, correo <a [href]="'mailto:' + legal.email">{{ legal.email }}</a>.</p>
+        <p>Si escribes por correo, se tratan tu dirección y el contenido que decidas enviar para responder a tu consulta. Evita enviar información de salud u otros datos sensibles. El servidor o alojamiento puede tratar datos técnicos de acceso, como la dirección IP; sus registros y proveedor deben verificarse antes de publicar.</p>
+        <p>Las calculadoras operan en el navegador: esta web no guarda ni envía los datos introducidos en ellas. El nivel, favoritos y progreso se guardan en el almacenamiento local del navegador, no en una cuenta del servidor.</p>
+      </section>
+      <section><h2>Finalidades, base y conservación</h2>
+        <p>La finalidad del correo es atender las consultas recibidas. Base legal para esa atención: {{ legal.contactLegalBasis }}. Conservación de los mensajes: {{ legal.contactRetention }}. Conservación de los registros técnicos del servidor: {{ legal.serverLogRetention }}. Estos valores deben definirse conforme al funcionamiento real antes de publicar.</p>
+        <p>Los datos locales permanecen hasta que el usuario los borre o el navegador elimine los datos del sitio. Si se activan anuncios, la solicitud requiere las opciones de consentimiento correspondientes; la CMP también puede recoger otras bases, como el interés legítimo, según la finalidad y sus restricciones. La configuración y las bases aplicables deben verificarse antes de activar la publicidad.</p>
+      </section>
+      <section><h2>Destinatarios y derechos</h2>
+        <p>El alojamiento y el correo pueden requerir proveedores técnicos; su identidad y condiciones deben verificarse. Google y la CMP elegida intervienen solo si se activa esa integración. No hay analítica configurada.</p>
+        <p>Puedes solicitar acceso, rectificación, supresión, oposición, limitación o portabilidad cuando procedan, y retirar el consentimiento cuando sea la base del tratamiento, escribiendo a la dirección indicada. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
+      </section>
+    }
+    @case ('politica-cookies') {
+      <!-- Plantilla. Revisar por un profesional antes de publicar. -->
+      <h1>Política de cookies y almacenamiento</h1>
+      <p>La web no establece cookies propias. Utiliza almacenamiento local funcional y, solo si se activa la integración, una CMP y Google podrían usar cookies u otras tecnologías. Sus nombres y plazos reales deben comprobarse con los proveedores elegidos.</p>
+      <div class="table-wrap"><table>
+        <caption>Inventario de almacenamiento y tecnologías</caption>
+        <thead><tr><th scope="col">Categoría</th><th scope="col">Tecnología y finalidad</th><th scope="col">Duración</th></tr></thead>
+        <tbody>
+          <tr><td>Funcional</td><td><code>pf:v1:state</code>: nivel, favoritos y ejercicios marcados.</td><td>Hasta su borrado por el usuario o navegador.</td></tr>
+          <tr><td>Funcional anterior</td><td><code>fitness.level.v1</code>: nivel de una versión anterior, leído si no existe el estado actual.</td><td>Hasta su borrado por el usuario o navegador.</td></tr>
+          <tr><td>Consentimiento</td><td>CMP externa, únicamente si se conecta: opciones y tecnologías concretas por verificar.</td><td>Según la CMP elegida; pendiente de verificar.</td></tr>
+          <tr><td>Publicidad</td><td>Google y sus tecnologías, únicamente si se activa la publicidad y se permite la solicitud.</td><td>Según Google y la configuración efectiva; pendiente de verificar.</td></tr>
+        </tbody>
+      </table></div>
+      <section><h2>Gestionar preferencias y almacenamiento</h2>
+        @if (consent.preferencesAvailable()) {
+          <p><button type="button" (click)="consent.openPreferences()">Abrir preferencias de cookies</button></p>
+        } @else {
+          <p>No hay una plataforma de consentimiento disponible en esta configuración. Cuando se conecte, sus preferencias estarán accesibles desde el pie.</p>
+        }
+        <p>Puedes borrar el almacenamiento de este sitio desde los ajustes de privacidad o datos de sitios de tu navegador. Al hacerlo se perderán el nivel, los favoritos y el progreso guardados en ese navegador.</p>
+      </section>
+    }
+  }
+  <p>Última actualización: {{ legal.updated[slug] }}</p>
+</main>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 151.5 264" role="img" [attr.aria-label]="description()">
+  <desc>{{ description() }} Selecciona una zona para consultar su grupo muscular.</desc>
+  <image href="/muscles-front-back.svg" [attr.x]="view() === 'front' ? 0 : -151.5" y="0" width="303" height="264" aria-hidden="true" />
+  @for (region of regions(); track region.id) {
+    <a [attr.id]="region.id" tabindex="0" [routerLink]="['/musculo', region.group.slug]"
+       [attr.aria-label]="region.group.name" (mouseenter)="setHovered(region.group.name)"
+       (mouseleave)="setHovered('')" (focus)="setFocused(region.group.name)"
+       (blur)="setFocused('')">
+      <title>{{ region.group.name }}</title>
+      @for (path of region.paths; track $index) {
+        <path class="muscle" [attr.d]="path" />
+      }
+      @for (area of region.hitAreas ?? []; track $index) {
+        <rect class="hit-area" [attr.x]="area.x" [attr.y]="area.y"
+              [attr.width]="area.width" [attr.height]="area.height" />
+      }
+    </a>
+  }
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Entrenamiento por grupo muscular</title>
+  <rect width="1200" height="630" fill="#10243d"/>
+  <circle cx="185" cy="315" r="95" fill="#8bbdff"/>
+  <path d="M140 315h90M185 270v90" stroke="#10243d" stroke-width="16" stroke-linecap="round"/>
+  <text x="330" y="295" fill="#fff" font-family="Arial, sans-serif" font-size="66" font-weight="bold">Entrenamiento</text>
+  <text x="330" y="365" fill="#dbeaff" font-family="Arial, sans-serif" font-size="38">por grupo muscular</text>
+</svg>

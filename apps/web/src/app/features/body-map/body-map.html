@@ -1,0 +1,41 @@
+<section class="map-section" aria-labelledby="map-title">
+  <span class="eyebrow">01 / Encuentra tu zona</span>
+  <h2 id="map-title">Explora el mapa corporal</h2>
+  <p>Elige un músculo en cualquiera de las dos vistas para descubrir sus ejercicios.</p>
+  <div class="map-views">
+    <div class="diagram">
+      <span class="view-label">01 <strong>Frente</strong></span>
+        <app-body-front (activeChange)="activeName.set($event)" />
+    </div>
+    <div class="diagram">
+      <span class="view-label">02 <strong>Espalda</strong></span>
+        <app-body-back (activeChange)="activeName.set($event)" />
+    </div>
+  </div>
+  <p class="active-name" aria-live="polite"><span></span>{{ activeName() || 'Selecciona una zona muscular' }}</p>
+  <p class="map-credit">Ilustración anatómica de OpenStax, Tomáš Kebert y umimeto.org, dividida en dos vistas y con zonas interactivas. <a href="https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg">Fuente</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</section>
+
+<section class="group-list" aria-labelledby="groups-title">
+  <span class="eyebrow">02 / Explora a tu ritmo</span>
+  <h2 id="groups-title">Todos los grupos musculares</h2>
+  <p>¿Ya sabes qué quieres entrenar? Encuéntralo aquí.</p>
+  <div class="group-columns">
+    <div>
+      <h3>Frente</h3>
+      <ul>
+        @for (group of frontGroups; track group.slug) {
+          <li><a [routerLink]="['/musculo', group.slug]">{{ group.name }}</a></li>
+        }
+      </ul>
+    </div>
+    <div>
+      <h3>Espalda</h3>
+      <ul>
+        @for (group of backGroups; track group.slug) {
+          <li><a [routerLink]="['/musculo', group.slug]">{{ group.name }}</a></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

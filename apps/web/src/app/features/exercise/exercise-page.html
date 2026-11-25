@@ -1,0 +1,67 @@
+@if (exercise(); as item) {
+  <main class="page exercise-page">
+    <a [routerLink]="item.modality === 'home' ? ['/musculo', item.primaryGroup] : ['/musculo', item.primaryGroup, 'gimnasio']">
+      Volver a la rutina de {{ requireGroup(item.primaryGroup).name }}
+    </a>
+    <h1>{{ item.name }}</h1>
+    <p class="exercise-intro">{{ modalityLabel(item.modality) }} · {{ labels[item.level] }} · {{ requireGroup(item.primaryGroup).name }}</p>
+    <p class="notice">Consulta con un profesional antes de empezar una rutina.</p>
+    @if (exerciseImage(item.slug); as image) {
+      <section class="visual-guide" aria-labelledby="visual-title">
+        <span class="section-kicker">Guía visual</span>
+        <h2 id="visual-title">El movimiento, paso a paso</h2>
+        <p>Ilustraciones orientativas del movimiento. Sigue los pasos de abajo y adapta el recorrido a tu movilidad.</p>
+        <div class="visual-frames">
+          <figure><img [src]="exerciseImageFrame(image, 1)" [alt]="'Una posición de ' + item.name" width="512" height="512"><figcaption>01 / Posición</figcaption></figure>
+          <figure><img [src]="exerciseImageFrame(image, 3)" [alt]="'Otra posición de ' + item.name" width="512" height="512"><figcaption>02 / Posición</figcaption></figure>
+        </div>
+        @if (image.startsWith('/exercise-illustrations/')) {
+          <p class="image-credit">Ilustraciones generadas con IA de <a href="https://github.com/hitmanrepo/open-exercise-illustrations">Open Exercise Illustrations</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; no están revisadas por profesionales y pueden contener errores. Sigue las instrucciones escritas.</p>
+        } @else {
+          <p class="image-credit">Ilustraciones de <a href="https://bryllim.com">Bryl Lim</a>, basadas parcialmente en <a href="https://github.com/everkinetic/data">Everkinetic</a>; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/bryllim/workout-guide">Fuente y cambios</a>.</p>
+        }
+      </section>
+    }
+    <section aria-labelledby="details-title">
+      <h2 id="details-title">Datos del ejercicio</h2>
+      <dl>
+        <div><dt>Grupo principal</dt><dd><a [routerLink]="['/musculo', item.primaryGroup]">{{ requireGroup(item.primaryGroup).name }}</a></dd></div>
+        <div><dt>Grupos secundarios</dt><dd>
+          @for (slug of item.secondaryGroups; track slug; let last = $last) {
+            <a [routerLink]="['/musculo', slug]">{{ requireGroup(slug).name }}</a>@if (!last) {<span>, </span>}
+          }
+        </dd></div>
+        <div><dt>Modalidad</dt><dd>{{ modalityLabel(item.modality) }}</dd></div>
+        <div><dt>Nivel técnico</dt><dd>{{ labels[item.level] }}</dd></div>
+        <div><dt>Material</dt><dd>{{ item.equipment.join(', ') }}</dd></div>
+        <div><dt>Series</dt><dd>{{ item.sets }}</dd></div>
+        <div><dt>Repeticiones o tiempo</dt><dd>{{ formatAmount(item.repsOrDuration) }}</dd></div>
+        <div><dt>Descanso</dt><dd>{{ item.restSeconds }} segundos</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">Cómo realizarlo</h2>
+      <ol>@for (step of item.steps; track $index) { <li>{{ step }}</li> }</ol>
+    </section>
+    @for (routeKey of [item.slug]; track routeKey) {
+      <app-ad-slot placement="exercise" format="rectangle" />
+    }
+    <section aria-labelledby="mistakes-title">
+      <h2 id="mistakes-title">Errores comunes</h2>
+      <ul>@for (mistake of item.commonMistakes; track $index) { <li>{{ mistake }}</li> }</ul>
+    </section>
+    <section aria-labelledby="tips-title">
+      <h2 id="tips-title">Consejos</h2>
+      <ul>@for (tip of item.tips; track $index) { <li>{{ tip }}</li> }</ul>
+    </section>
+    <section aria-labelledby="other-title">
+      <h2 id="other-title">Otros ejercicios de {{ requireGroup(item.primaryGroup).name }}</h2>
+      <ul>@for (other of others(); track other.slug) {
+        <li><a [routerLink]="['/ejercicio', other.slug]">{{ other.name }}</a></li>
+      }</ul>
+      <a [routerLink]="item.modality === 'home' ? ['/musculo', item.primaryGroup] : ['/musculo', item.primaryGroup, 'gimnasio']">Ver la rutina completa de {{ requireGroup(item.primaryGroup).name }}</a>
+    </section>
+  </main>
+} @else {
+  <app-not-found />
+}

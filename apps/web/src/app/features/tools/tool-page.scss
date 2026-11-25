@@ -1,0 +1,21 @@
+.calculator { display: grid; gap: 1rem; max-width: 32rem; margin: 2rem 0; }
+.field { display: grid; gap: .3rem; }
+.field label { font-weight: 700; }
+input, select, button { font: inherit; }
+input[type="number"], select { width: 100%; min-height: 44px; padding: .5rem; border: 1px solid var(--border); border-radius: .3rem; color: var(--text); background: var(--surface); }
+.check { display: flex; align-items: center; gap: .5rem; }
+.check input { width: 1.3rem; height: 1.3rem; }
+button { justify-self: start; min-height: 44px; padding: .5rem 1rem; cursor: pointer; }
+.error { margin: 0; font-weight: 700; color: var(--text); }
+[aria-invalid="true"] { border: 2px solid currentColor; }
+.result { margin: 2rem 0 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); }
+.result p, td { font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; text-align: left; }
+caption { text-align: left; font-weight: 700; }
+th, td { padding: .3rem 1rem .3rem 0; }
+.editorial { max-width: 70ch; margin-top: 3rem; }
+.editorial section { margin-top: 2rem; }
+@media print {
+  .no-print { display: none !important; }
+  .result { color: #000; background: #fff; border-color: #000; break-inside: avoid; }
+}

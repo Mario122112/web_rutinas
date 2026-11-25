@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.angular/
+apps/web/src/app/features/body-map/groups.generated.ts

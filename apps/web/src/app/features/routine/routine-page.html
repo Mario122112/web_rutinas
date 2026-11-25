@@ -1,0 +1,118 @@
+@if (group(); as muscle) {
+  @if (routine(); as selectedRoutine) {
+    <main class="page routine-page">
+      <a class="no-print" routerLink="/">Volver al mapa corporal</a>
+      <h1>Rutina de {{ muscle.name }} {{ modality() === 'home' ? 'en casa' : 'en gimnasio' }}</h1>
+      <p class="notice">Consulta con un profesional antes de empezar una rutina.</p>
+      <p class="print-only">Modalidad: {{ modality() === 'home' ? 'En casa' : 'Gimnasio' }} · Nivel: {{ labels[level()] }}</p>
+
+      <section class="routine-section" aria-labelledby="routine-title">
+        <h2 id="routine-title" class="no-print">Elige tu rutina</h2>
+        <div class="selectors no-print">
+          <div class="selector-group">
+            <p class="selector-label">Modalidad</p>
+            <div class="segmented" aria-label="Modalidad">
+              <a [routerLink]="['/musculo', muscle.slug]" [attr.aria-current]="modality() === 'home' ? 'page' : null">En casa</a>
+              <a [routerLink]="['/musculo', muscle.slug, 'gimnasio']" [attr.aria-current]="modality() === 'gym' ? 'page' : null">Gimnasio</a>
+            </div>
+          </div>
+          <div class="selector-group">
+            <p class="selector-label">Nivel</p>
+            <div class="segmented" aria-label="Nivel de la rutina">
+              @for (option of levels; track option) {
+                <button type="button" [attr.aria-pressed]="level() === option" (click)="selectLevel(option)">{{ labels[option] }}</button>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="routine-actions no-print">
+          <button type="button" class="favorite" [attr.aria-pressed]="storage.isFavorite(routineKey())"
+                  (click)="storage.toggleFavorite(routineKey())">
+            Rutina favorita
+          </button>
+          <button type="button" (click)="print()">Imprimir rutina</button>
+          <button type="button" (click)="storage.resetProgress(routineKey())">Reiniciar progreso</button>
+        </div>
+        <p class="storage-message no-print" role="status">{{ storage.message() }}</p>
+        <div class="progress no-print">
+          <p>{{ doneCount() }} de {{ selectedRoutine.exercises.length }} hechos</p>
+          <progress [value]="doneCount()" [max]="selectedRoutine.exercises.length" aria-label="Progreso de la rutina"></progress>
+        </div>
+        <p class="no-print">Selecciona los ejercicios que puedas realizar con control; no es necesario completar todos en una sola sesión.</p>
+
+        <h3 id="exercises-title">Ejercicios</h3>
+        <div class="exercise-grid">
+          @for (slot of slots(); track slot.fallback.slug) {
+            @let shown = slot.selected || slot.fallback;
+            <article class="exercise-slot" [class.exercise-card]="!!slot.selected" [class.locked-slot]="!slot.selected"
+                     [attr.data-exercise]="slot.selected?.slug ?? null" [attr.data-modality]="shown.modality">
+              <div class="card-content" [attr.aria-hidden]="slot.selected ? null : 'true'">
+              @if (slot.selected && exerciseImage(shown.slug); as image) {
+                <a class="exercise-image no-print" [routerLink]="['/ejercicio', shown.slug]" tabindex="-1" aria-hidden="true">
+                  <img [src]="exerciseImageFrame(image, 1)" alt="" width="512" height="512" loading="lazy">
+                </a>
+              }
+              <h4><a [routerLink]="['/ejercicio', shown.slug]">{{ shown.name }}</a></h4>
+              <dl class="metrics">
+                <div><dt>Series</dt><dd class="numeric">{{ shown.sets }}</dd></div>
+                <div><dt>Repeticiones o tiempo</dt><dd class="numeric">{{ formatAmount(shown.repsOrDuration) }}</dd></div>
+                <div><dt>Descanso</dt><dd class="numeric">{{ shown.restSeconds }} segundos</dd></div>
+              </dl>
+              <dl class="details no-print">
+                <div><dt>Material</dt><dd>{{ shown.equipment.join(', ') }}</dd></div>
+                <div><dt>Nivel técnico</dt><dd>{{ labels[shown.level] }}</dd></div>
+                <div><dt>Secundarios</dt><dd>
+                  @for (slug of shown.secondaryGroups; track slug; let last = $last) {
+                    <a [routerLink]="['/musculo', slug]">{{ requireGroup(slug).name }}</a>@if (!last) {<span>, </span>}
+                  }
+                </dd></div>
+              </dl>
+              <button type="button" class="mark-done no-print"
+                [attr.aria-pressed]="storage.isCompleted({group: muscle.slug, modality: modality(), exercise: shown.slug})"
+                (click)="storage.toggleCompleted({group: muscle.slug, modality: modality(), exercise: shown.slug})">
+                Marcar como hecho
+              </button>
+              <app-rest-timer class="no-print" [seconds]="shown.restSeconds" [enabled]="!!slot.selected" />
+              <div class="print-only"><strong>Pasos</strong>
+                <ol>@for (step of shown.steps; track $index) { <li>{{ step }}</li> }</ol>
+              </div>
+              </div>
+              @if (!slot.selected) {
+                <div class="locked-message"><strong>Opción de nivel {{ labels[shown.level].toLowerCase() }}</strong>
+                  <p>Disponible al seleccionar ese nivel o uno superior.</p></div>
+              }
+            </article>
+          }
+        </div>
+        <p class="image-credit no-print">Ilustraciones de <a href="https://bryllim.com">Bryl Lim</a>, basadas parcialmente en <a href="https://github.com/everkinetic/data">Everkinetic</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://github.com/bryllim/workout-guide">fuente y cambios</a>), y de <a href="https://github.com/hitmanrepo/open-exercise-illustrations">Open Exercise Illustrations</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, generadas con IA). Son orientativas; consulta los pasos de cada ficha.</p>
+      </section>
+
+      @for (routeKey of [muscle.slug + ':' + modality()]; track routeKey) {
+        <app-ad-slot placement="routine" format="rectangle" />
+      }
+
+      <section class="about-group no-print" aria-labelledby="about-title">
+        <h2 id="about-title">Sobre {{ muscle.name }}</h2>
+        @if (modality() === 'home') {
+          @for (paragraph of muscle.seoDescription.split('\n\n'); track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        } @else {
+          <p>En el gimnasio puedes explorar las opciones de {{ muscle.name }} con el material disponible y elegir una resistencia que permita controlar el movimiento. {{ muscle.shortDescription }}</p>
+          <p><a [routerLink]="['/musculo', muscle.slug]" fragment="about-title">Lee la información completa sobre {{ muscle.name }}</a>.</p>
+        }
+      </section>
+
+      <section class="no-print" aria-labelledby="related-title">
+        <h2 id="related-title">Grupos relacionados</h2>
+        <ul>
+          @for (slug of muscle.relatedSlugs; track slug) {
+            <li><a [routerLink]="['/musculo', slug]">{{ requireGroup(slug).name }}</a></li>
+          }
+        </ul>
+      </section>
+    </main>
+  }
+} @else {
+  <app-not-found />
+}

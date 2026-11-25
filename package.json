@@ -1,0 +1,24 @@
+{
+  "name": "pagina-fitness",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:web": "npm run build:data && npm run build:calc && npm --workspace apps/web start",
+    "build:data": "npm --workspace packages/exercise-data run build",
+    "build:calc": "npm --workspace packages/fitness-calculators run build",
+    "build:web": "npm run build:data && npm run build:calc && npm --workspace apps/web run build",
+    "check:publish": "node apps/web/scripts/check-publish.mjs",
+    "build:prod": "npm run check:publish && npm run build:web",
+    "test:publish": "node --test apps/web/scripts/check-publish.test.mjs",
+    "test:guides": "node --test apps/web/scripts/guides.test.mjs",
+    "test:web": "npm run test:publish && npm run test:guides && npm run build:data && npm run build:calc && npm --workspace apps/web run test -- --watch=false"
+  },
+  "engines": {
+    "node": ">=24.15.0",
+    "npm": ">=11.0.0"
+  }
+}

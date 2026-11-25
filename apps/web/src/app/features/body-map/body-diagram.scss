@@ -1,0 +1,10 @@
+:host { display: block; width: min(100%, 300px); }
+svg { display: block; width: 100%; height: auto; }
+.muscle { fill: transparent; stroke: transparent; stroke-width: .8; stroke-linejoin: round; }
+.hit-area { fill: transparent; pointer-events: all; }
+a { cursor: pointer; outline: none; }
+a:hover .muscle, a:focus-visible .muscle { fill: var(--body-highlight); fill-opacity: .45; stroke: var(--body-focus); stroke-width: 1; }
+a:focus-visible .hit-area { stroke: var(--body-focus-ring); stroke-width: 1; stroke-dasharray: 2 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .muscle { transition: fill 120ms ease, stroke 120ms ease; }
+}

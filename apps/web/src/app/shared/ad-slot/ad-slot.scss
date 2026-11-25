@@ -1,0 +1,9 @@
+:host { display: block; margin: 0; padding: 0; border: 0; }
+.ad-slot { margin: 3rem 0; }
+.ad-label { display: block; font-size: .8rem; }
+.ad-space, .ad-unit { min-height: 250px; }
+.ad-unit { display: block; }
+.format-horizontal .ad-space, .format-horizontal .ad-unit { min-height: 100px; }
+.format-vertical .ad-space, .format-vertical .ad-unit { min-height: 600px; }
+.preview { display: grid; place-items: center; padding: 1rem; border: 1px dashed var(--border); text-align: center; }
+@media print { :host { display: none; } }

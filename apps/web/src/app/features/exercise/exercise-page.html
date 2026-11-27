@@ -17,6 +17,10 @@
         </div>
         @if (image.startsWith('/exercise-illustrations/')) {
           <p class="image-credit">Ilustraciones generadas con IA de <a href="https://github.com/hitmanrepo/open-exercise-illustrations">Open Exercise Illustrations</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; no están revisadas por profesionales y pueden contener errores. Sigue las instrucciones escritas.</p>
+        } @else if (image.startsWith('/exercise-generated/')) {
+          <p class="image-credit">Ilustraciones generadas con IA, inspiradas en las ilustraciones de <a href="https://bryllim.com">Bryl Lim</a> para <a href="https://github.com/bryllim/workout-guide">Workout Guide</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). No están revisadas por profesionales y pueden contener errores; sigue las instrucciones escritas.</p>
+        } @else if (image.startsWith('/exercise-everkinetic/')) {
+          <p class="image-credit">Ilustraciones de <a href="https://github.com/everkinetic/data">Everkinetic</a>, adaptadas con colores invertidos y centradas en un lienzo cuadrado; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Las fuentes concretas están detalladas en el <a href="https://github.com/everkinetic/data/tree/main/dist/svg">catálogo original</a>.</p>
         } @else {
           <p class="image-credit">Ilustraciones de <a href="https://bryllim.com">Bryl Lim</a>, basadas parcialmente en <a href="https://github.com/everkinetic/data">Everkinetic</a>; <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://github.com/bryllim/workout-guide">Fuente y cambios</a>.</p>
         }

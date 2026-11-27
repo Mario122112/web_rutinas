@@ -6,10 +6,35 @@ import { routes } from '../../app.routes';
 import { BodyBackComponent } from './body-back';
 import { BodyFrontComponent } from './body-front';
 import { MAP_GROUPS } from './groups.generated';
+import { STORAGE_KEY } from '../../core/storage.service';
 
 describe('Mapa corporal', () => {
   beforeEach(() => {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('fitness.level.v1');
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  });
+
+  it('filtra rutinas por músculo y conserva modalidad y nivel al abrirlas', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/');
+    const element = harness.routeNativeElement as HTMLElement;
+    const objective = element.querySelector<HTMLSelectElement>('#objective')!;
+    objective.value = 'biceps';
+    objective.dispatchEvent(new Event('change'));
+    [...element.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Gym')?.click();
+    [...element.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Principiante')?.click();
+    await harness.fixture.whenStable();
+    const cards = element.querySelectorAll('#rutinas article');
+    expect(cards.length).toBe(1);
+    expect(cards[0].textContent).toContain('Bíceps');
+    expect(cards[0].textContent).toContain('Duración flexible');
+    expect(cards[0].textContent).toContain('Principiante');
+    expect(cards[0].querySelector('a')?.getAttribute('href')).toBe('/musculo/biceps/gimnasio');
+    cards[0].querySelector('a')?.click();
+    await harness.fixture.whenStable();
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('en gimnasio');
+    expect(harness.routeNativeElement?.querySelector('button[aria-pressed="true"]')?.textContent?.trim()).toBe('Principiante');
   });
 
   it('utiliza los datos ligeros generados a partir del catálogo actual', () => {

@@ -143,7 +143,32 @@ describe('Rutinas y ejercicios', () => {
       .toEqual(['/exercise-images/bicep-curl/frame-1.svg', '/exercise-images/bicep-curl/frame-3.svg']);
     expect(element.textContent).toContain('mancuernas');
     await harness.navigateByUrl('/ejercicio/curl-biceps-banda-pisada');
-    expect(harness.routeNativeElement?.querySelector('.visual-frames')).toBeNull();
+    element = harness.routeNativeElement as HTMLElement;
+    expect([...element.querySelectorAll('.visual-frames img')].map(img => img.getAttribute('src')))
+      .toEqual(['/exercise-generated/band-biceps-curl/frame-1.png', '/exercise-generated/band-biceps-curl/frame-3.png']);
+    expect(element.querySelector('.image-credit')?.textContent).toContain('generadas con IA');
+    await harness.navigateByUrl('/ejercicio/caminata-mancuernas-agarre');
+    element = harness.routeNativeElement as HTMLElement;
+    expect([...element.querySelectorAll('.visual-frames img')].map(img => img.getAttribute('src')))
+      .toEqual(['/exercise-images/farmer-carry/frame-1.svg', '/exercise-images/farmer-carry/frame-3.svg']);
+    await harness.navigateByUrl('/ejercicio/curl-predicador-mancuerna');
+    element = harness.routeNativeElement as HTMLElement;
+    expect([...element.querySelectorAll('.visual-frames img')].map(img => img.getAttribute('src')))
+      .toEqual(['/exercise-everkinetic/dumbbell-preacher-curl/frame-1.svg', '/exercise-everkinetic/dumbbell-preacher-curl/frame-3.svg']);
+    expect(element.querySelector('.image-credit')?.textContent).toContain('Everkinetic');
+    await harness.navigateByUrl('/ejercicio/press-pecho-mancuernas-suelo');
+    element = harness.routeNativeElement as HTMLElement;
+    expect([...element.querySelectorAll('.visual-frames img')].map(img => img.getAttribute('src')))
+      .toEqual(['/exercise-generated/dumbbell-floor-press/frame-1.png', '/exercise-generated/dumbbell-floor-press/frame-3.png']);
+    await harness.navigateByUrl('/musculo/pecho');
+    element = harness.routeNativeElement as HTMLElement;
+    expect(element.querySelector('[data-exercise="press-pecho-banda"] img')?.getAttribute('src'))
+      .toBe('/exercise-generated/band-chest-press/frame-1.png');
+    await harness.navigateByUrl('/ejercicio/press-pecho-banda');
+    element = harness.routeNativeElement as HTMLElement;
+    expect([...element.querySelectorAll('.visual-frames img')].map(img => img.getAttribute('src')))
+      .toEqual(['/exercise-generated/band-chest-press/frame-1.png', '/exercise-generated/band-chest-press/frame-3.png']);
+    expect(element.querySelector('.image-credit')?.textContent).toContain('generadas con IA');
   });
 
   it('muestra las dos posiciones y el crédito de las ilustraciones CC0', async () => {

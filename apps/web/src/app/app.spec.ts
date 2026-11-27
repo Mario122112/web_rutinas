@@ -49,7 +49,7 @@ describe('App', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/');
     const element = harness.routeNativeElement as HTMLElement;
-    expect(element.querySelector('h1')?.textContent).toContain('Conoce tu cuerpo');
+    expect(element.querySelector('h1')?.textContent).toContain('Tu cuerpo');
     expect(element.textContent).toContain('Consulta con un profesional antes de empezar una rutina.');
   });
 });

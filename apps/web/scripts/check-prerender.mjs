@@ -227,7 +227,7 @@ for (const exercise of EXERCISES) {
   assert.equal(document.querySelector('h1')?.textContent, exercise.name, path);
   for (const image of document.querySelectorAll('.visual-frames img')) {
     const src = image.getAttribute('src');
-    assert.ok(src && /^\/exercise-(images|illustrations)\/[a-z0-9-]+\/frame-[13]\.(svg|webp)$/.test(src), `${path}: ruta de imagen inválida`);
+    assert.ok(src && /^\/exercise-(?:(?:images|everkinetic)\/[a-z0-9-]+\/frame-[13]\.svg|illustrations\/[a-z0-9-]+\/frame-[13]\.webp|generated\/[a-z0-9-]+\/frame-[13]\.png)$/.test(src), `${path}: ruta de imagen inválida`);
     await readFile(new URL(src.slice(1), browser));
   }
   checkLinks(document, 'main a', path);

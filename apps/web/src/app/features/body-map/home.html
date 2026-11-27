@@ -1,0 +1,84 @@
+<main class="page">
+  <section class="relative overflow-hidden border-b border-[#26262F] py-20 md:py-28">
+    <div class="relative z-10 max-w-3xl">
+      <p class="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#C6FF3D]"><span class="h-px w-8 bg-[#C6FF3D]"></span> Entrena con intención</p>
+      <h1 class="my-0 text-5xl font-bold leading-[1.02] tracking-[-0.06em] sm:text-6xl md:text-7xl">Tu cuerpo.<br><span class="text-[#C6FF3D]">Tu ritmo.</span><br>Tu progreso.</h1>
+      <p class="mt-7 max-w-xl text-base leading-7 text-[#9A9AA5] sm:text-lg">Encuentra ejercicios por grupo muscular, aprende la técnica y construye una rutina que se adapte a ti.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a class="inline-flex min-h-12 items-center gap-6 rounded-xl bg-[#C6FF3D] px-6 py-3 font-bold text-[#0B0B0F] no-underline transition hover:brightness-110" href="#rutinas">Explorar rutinas <lucide-icon [img]="arrowDown" [size]="18" aria-hidden="true" /></a>
+        <a class="inline-flex min-h-12 items-center rounded-xl border border-[#26262F] px-6 py-3 font-semibold text-[#F5F5F7] no-underline transition hover:border-[#C6FF3D]" href="#map-title">Ver mapa corporal</a>
+      </div>
+    </div>
+    <div class="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 text-right font-bold leading-[0.8] tracking-[-0.08em] text-[#16161D] lg:block" aria-hidden="true">
+      <span class="block text-[10rem]">MUEVE</span><span class="block text-[10rem]">MEJOR.</span>
+    </div>
+  </section>
+
+  <section id="rutinas" class="scroll-mt-6 py-20" aria-labelledby="routines-title">
+    <div class="flex flex-wrap items-end justify-between gap-5">
+      <div>
+        <p class="m-0 text-xs font-bold uppercase tracking-[0.2em] text-[#C6FF3D]">01 / Encuentra tu entrenamiento</p>
+        <h2 id="routines-title" class="mb-2 mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Rutinas para ti.</h2>
+        <p class="m-0 max-w-xl text-[#9A9AA5]">Elige dónde entrenas, tu nivel y el grupo muscular que quieres trabajar.</p>
+      </div>
+      <span class="text-sm text-[#9A9AA5]">{{ filteredGroups().length }} grupos disponibles</span>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-end gap-5 rounded-2xl border border-[#26262F] bg-[#16161D] p-5">
+      <div>
+        <p class="mb-2 mt-0 text-xs font-bold uppercase tracking-wider text-[#9A9AA5]">Lugar</p>
+        <div class="flex gap-2" aria-label="Lugar de entrenamiento">
+          <button type="button" class="min-h-11 rounded-xl border border-[#26262F] bg-transparent px-4 font-semibold text-[#F5F5F7] transition aria-pressed:border-[#C6FF3D] aria-pressed:bg-[#C6FF3D] aria-pressed:text-[#0B0B0F]" [attr.aria-pressed]="modality() === 'home'" (click)="modality.set('home')">Casa</button>
+          <button type="button" class="min-h-11 rounded-xl border border-[#26262F] bg-transparent px-4 font-semibold text-[#F5F5F7] transition aria-pressed:border-[#C6FF3D] aria-pressed:bg-[#C6FF3D] aria-pressed:text-[#0B0B0F]" [attr.aria-pressed]="modality() === 'gym'" (click)="modality.set('gym')">Gym</button>
+        </div>
+      </div>
+      <div>
+        <p class="mb-2 mt-0 text-xs font-bold uppercase tracking-wider text-[#9A9AA5]">Nivel</p>
+        <div class="flex flex-wrap gap-2" aria-label="Nivel de la rutina">
+          @for (level of levels; track level) {
+            <button type="button" class="min-h-11 rounded-xl border border-[#26262F] bg-transparent px-4 font-semibold text-[#F5F5F7] transition aria-pressed:border-[#C6FF3D] aria-pressed:bg-[#C6FF3D] aria-pressed:text-[#0B0B0F]" [attr.aria-pressed]="storage.level() === level" (click)="storage.setLevel(level)">{{ labels[level] }}</button>
+          }
+        </div>
+      </div>
+      <div class="min-w-52 flex-1">
+        <label for="objective" class="mb-2 block text-xs font-bold uppercase tracking-wider text-[#9A9AA5]">Objetivo muscular</label>
+        <select id="objective" #objectiveSelect class="min-h-11 w-full rounded-xl border border-[#26262F] bg-[#0B0B0F] px-3 text-[#F5F5F7]" [value]="objective()" (change)="objective.set(objectiveSelect.value)">
+          <option value="all">Todos los músculos</option>
+          @for (group of groups; track group.slug) { <option [value]="group.slug">{{ group.name }}</option> }
+        </select>
+      </div>
+    </div>
+    @if (storage.message()) { <p class="text-sm text-[#F5F5F7]" role="status">{{ storage.message() }}</p> }
+
+    <div class="mt-5 grid gap-4 md:grid-cols-2">
+      @for (group of filteredGroups(); track group.slug; let index = $index) {
+        <article class="group rounded-2xl border border-[#26262F] bg-[#16161D] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#C6FF3D] hover:shadow-[0_0_24px_rgba(198,255,61,0.12)] motion-reduce:transform-none">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.16em] text-[#C6FF3D]">Grupo muscular / {{ index + 1 }}</span>
+              <h3 class="mb-2 mt-3 text-2xl font-bold">{{ group.name }}</h3>
+              <p class="m-0 text-sm text-[#9A9AA5]">Ejercicios para entrenar {{ group.name.toLowerCase() }}.</p>
+            </div>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#26262F] text-[#C6FF3D]"><lucide-icon [img]="dumbbell" [size]="20" aria-hidden="true" /></span>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#26262F] pt-5 text-sm text-[#9A9AA5]">
+            <span class="inline-flex items-center gap-2"><lucide-icon [img]="clock" [size]="16" aria-hidden="true" /> Duración flexible</span>
+            <span>{{ labels[storage.level()] }}</span>
+            <span>{{ modality() === 'home' ? 'Casa' : 'Gym' }}</span>
+            <span class="inline-flex items-center gap-2"><lucide-icon [img]="target" [size]="16" aria-hidden="true" /> {{ group.name }}</span>
+          </div>
+          <a class="mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-[#C6FF3D] no-underline" [routerLink]="modality() === 'home' ? ['/musculo', group.slug] : ['/musculo', group.slug, 'gimnasio']">Ver rutina <lucide-icon [img]="arrowUpRight" [size]="17" aria-hidden="true" /></a>
+        </article>
+      }
+    </div>
+    <p class="mt-5 text-sm text-[#9A9AA5]">La duración depende de los ejercicios que elijas y de tu ritmo. Consulta el material concreto en cada rutina.</p>
+  </section>
+
+  <app-ad-slot placement="home" format="rectangle" />
+  <section><app-body-map /></section>
+  <section class="max-w-3xl py-20">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#C6FF3D]">Entrena con cabeza</p>
+    <h2 class="text-3xl font-bold sm:text-4xl">El progreso también es descanso.</h2>
+    <p class="leading-7 text-[#9A9AA5]">Comienza con movimientos que puedas controlar y presta atención al descanso. Consulta nuestras <a routerLink="/herramientas">herramientas</a> para obtener estimaciones orientativas. Consulta con un profesional antes de empezar una rutina.</p>
+  </section>
+</main>

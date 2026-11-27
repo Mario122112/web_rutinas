@@ -1,38 +1,34 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { type Level, type Modality } from '@pagina-fitness/exercise-data';
+import { ArrowDown, ArrowUpRight, Clock3, Dumbbell, LucideAngularModule, Target } from 'lucide-angular';
 import { SeoService } from '../../core/seo.service';
+import { StorageService } from '../../core/storage.service';
 import { BodyMapComponent } from './body-map';
 import { RouterLink } from '@angular/router';
 import { AdSlotComponent } from '../../shared/ad-slot/ad-slot';
+import { MAP_GROUPS } from './groups.generated';
+import { LEVEL_LABELS } from '../routine/exercise-display';
 
 @Component({
   selector: 'app-home',
-  imports: [BodyMapComponent, RouterLink, AdSlotComponent],
+  imports: [BodyMapComponent, RouterLink, AdSlotComponent, LucideAngularModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <main class="page">
-      <section class="home-hero">
-        <div>
-          <span class="hero-kicker">Entrena con intención</span>
-          <h1>Conoce tu cuerpo.<br><em>Entrena a tu manera.</em></h1>
-          <p>Encuentra ejercicios por grupo muscular, aprende la técnica y construye una rutina que se adapte a ti.</p>
-          <a class="hero-link" href="#map-title">Explorar el cuerpo <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-aside" aria-hidden="true"><span>ENTRENA<br>MEJOR.</span><small>Un movimiento cada vez.</small></div>
-      </section>
-      <app-body-map />
-      <section class="home-note">
-        <h2>Explora los grupos musculares</h2>
-        <p>La lista y el mapa permiten consultar cada grupo desde distintas perspectivas. En sus fichas encontrarás ejercicios y orientaciones para adaptar la práctica a tu experiencia.</p>
-      </section>
-      <app-ad-slot placement="home" format="rectangle" />
-      <section class="home-note">
-        <h2>Planifica con tranquilidad</h2>
-        <p>Comienza con movimientos que puedas controlar y presta atención al descanso. Consulta nuestras <a routerLink="/herramientas">herramientas</a> para obtener estimaciones orientativas. Consulta con un profesional antes de empezar una rutina.</p>
-      </section>
-    </main>
-  `
+  templateUrl: './home.html'
 })
 export class Home {
+  readonly storage = inject(StorageService);
+  readonly modality = signal<Modality>('home');
+  readonly objective = signal('all');
+  readonly groups = MAP_GROUPS;
+  readonly filteredGroups = computed(() => this.groups.filter(group => this.objective() === 'all' || group.slug === this.objective()));
+  readonly levels: readonly Level[] = ['beginner', 'intermediate', 'advanced'];
+  readonly labels = LEVEL_LABELS;
+  readonly arrowDown = ArrowDown;
+  readonly arrowUpRight = ArrowUpRight;
+  readonly clock = Clock3;
+  readonly dumbbell = Dumbbell;
+  readonly target = Target;
+
   constructor() {
     inject(SeoService).apply({
       path: '/',

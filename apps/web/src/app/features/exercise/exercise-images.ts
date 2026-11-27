@@ -17,6 +17,7 @@ const IMAGES: Readonly<Record<string, string>> = {
   'elevacion-lateral-polea': 'cable-lateral-raise',
   'press-hombros-barra-soporte': 'overhead-press',
   'curl-biceps-botellas': 'bicep-curl',
+  'curl-alterno-mancuernas-casa': 'bicep-curl',
   'curl-martillo-casa': 'hammer-curl',
   'curl-concentrado-silla': 'concentration-curl',
   'curl-supino-descenso-lento': 'bicep-curl',
@@ -29,6 +30,7 @@ const IMAGES: Readonly<Record<string, string>> = {
   'extension-triceps-cuerda-cabeza': 'overhead-tricep-extension',
   'curl-inverso-barra-ez': 'reverse-curl',
   'curl-martillo-cuerda-polea': 'rope-hammer-curl',
+  'caminata-mancuernas-agarre': 'farmer-carry',
   'crunch-controlado-suelo': 'crunch',
   'dead-bug-alternado': 'dead-bug',
   'plancha-frontal-brazos-extendidos-toque': 'plank-shoulder-tap',
@@ -116,19 +118,36 @@ const IMAGES: Readonly<Record<string, string>> = {
 };
 
 const ILLUSTRATIONS: Readonly<Record<string, string>> = {
-  'press-pecho-mancuernas-suelo': 'dumbbell-floor-press',
   'elevacion-puntas-pared': 'wall-tibialis-raise',
   'elevacion-tibial-pared-gimnasio': 'wall-tibialis-raise'
+};
+
+const EVERKINETIC_IMAGES: Readonly<Record<string, string>> = {
+  'extension-triceps-polea-unilateral': 'single-arm-cable-triceps',
+  'extension-triceps-maquina': 'machine-triceps-extension',
+  'curl-predicador-mancuerna': 'dumbbell-preacher-curl',
+  'curl-inverso-botellas': 'reverse-dumbbell-curl'
+};
+
+const GENERATED_IMAGES: Readonly<Record<string, string>> = {
+  'curl-biceps-banda-pisada': 'band-biceps-curl',
+  'press-pecho-banda': 'band-chest-press',
+  'press-pecho-mancuernas-suelo': 'dumbbell-floor-press'
 };
 
 export function exerciseImage(slug: string): string | undefined {
   const image = IMAGES[slug];
   if (image) return `/exercise-images/${image}`;
   const illustration = ILLUSTRATIONS[slug];
-  return illustration ? `/exercise-illustrations/${illustration}` : undefined;
+  if (illustration) return `/exercise-illustrations/${illustration}`;
+  const everkinetic = EVERKINETIC_IMAGES[slug];
+  if (everkinetic) return `/exercise-everkinetic/${everkinetic}`;
+  const generated = GENERATED_IMAGES[slug];
+  return generated ? `/exercise-generated/${generated}` : undefined;
 }
 
 export function exerciseImageFrame(image: string, position: 1 | 3): string {
-  const extension = image.startsWith('/exercise-illustrations/') ? 'webp' : 'svg';
+  const extension = image.startsWith('/exercise-illustrations/') ? 'webp'
+    : image.startsWith('/exercise-generated/') ? 'png' : 'svg';
   return `${image}/frame-${position}.${extension}`;
 }
